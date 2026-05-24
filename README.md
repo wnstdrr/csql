@@ -1,15 +1,16 @@
-# CSql (Credential Store Query Language)
+<img src="csql.svg" alt="CSql" width="120" style="float: left; margin: 6px 20px 6px 0;">
 
-An encrypted key value store. Values are encrypted at rest with AES-256-GCM;
-the master key is derived from a password via `Argon2id`. Open it, put secrets in,
-read them back. The bytes on disk stay encrypted.
+# Credential Store Query Language
 
-> No query language yet as this is the storage core.
+Key value store with AES-256-GCM encrypted values.
+Open it, put secrets in, read them back.
+
+> No Query language yet as this is the storage core.
 
 # Dependencies
 
 * [aes-gcm](https://crates.io/crates/aes-gcm/0.10.3) value encryption
-* [argon2](https://crates.io/crates/argon2/0.5.3) master password encryption
+* [argon2](https://crates.io/crates/argon2/0.5.3) master key encryption
 * [rand](https://crates.io/crates/rand/0.10.1) OS random generated nonce values
 * [serde](https://crates.io/crates/serde/1.0.228) data serializing and deserializing
 * [postcard](https://crates.io/crates/postcard/1.1.3) serializer and deserializer for serde
