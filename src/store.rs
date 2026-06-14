@@ -18,7 +18,7 @@ struct Vault {
     blob: Vec<u8>,
 }
 
-/// An encrypted key→value store. Key names and values are held in plaintext in
+/// An encrypted key:value store. Key names and values are held in plaintext in
 /// memory and encrypted together as one authenticated blob at rest.
 pub struct Store {
     salt: [u8; SALT_LEN],
