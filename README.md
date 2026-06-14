@@ -2,7 +2,7 @@
 
 # Credential Store Query Language
 
-Key value store with AES-256-GCM encrypted values.
+Key value store with AES-256-GCM encryption. Key names and values are encrypted together.
 Open it, put secrets in, read them back.
 
 > No Query language yet as this is the storage core.
@@ -25,14 +25,14 @@ fn main() -> csql::Result<()> {
     let mut store = Store::create("correct horse battery staple")?;
 
     // Put a secret in, read it back.
-    store.set("github_token", b"ghp_secret")?;
-    let token = store.get("github_token")?;
+    store.set("github_token", b"ghp_secret");
+    let token = store.get("github_token");
     println!("{:?}", token);
 
     // Persist it; reload later with the same password.
     store.save("store.csql".as_ref())?;
     let store = Store::open_file("store.csql".as_ref(), "correct horse battery staple")?;
-    assert_eq!(store.get("github_token")?.as_deref(), Some(&b"ghp_secret"[..]));
+    assert_eq!(store.get("github_token"), Some(&b"ghp_secret"[..]));
 
     Ok(())
 }
