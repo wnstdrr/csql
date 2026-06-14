@@ -1,13 +1,11 @@
 //! csql - encrypted key value store.
 //!
-//! Values are encrypted at rest with AES-256-GCM. The master key is derived
-//! from a password via `Argon2id`. Key names are plaintext and bound into each
-//! value's GCM tag as associated data.
+//! Key names and values are encrypted at rest together as a single
+//! AES-256-GCM blob; the master key is derived from a password via `Argon2id`.
 
 mod crypto;
 mod error;
 mod persist;
-mod record;
 mod store;
 
 pub use error::{Error, Result};
